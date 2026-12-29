@@ -51,7 +51,6 @@ Add the absolute path of `opencode-image-tiles\plugin` to `plugins` in `~/.confi
 Restart OpenCode. By default it only runs for models whose `provider/model` contains `deepseek`; set `"models": ["*"]` in `plugin/plugin.config.json` to tile for every model. Options: `grid`, `overlap`, `minPixels`, `keepOriginal`, `label`, `format`, `quality`.
 
 Repo (MIT): https://github.com/Cxsty/opencode-image-tiles
-There are two graphs in the README (accuracy + token cost, and what DeepSeek sees).
 The benchmark script is in `bench/bench.mjs` so you can rerun it on your own provider.
 
 Feedback welcome, especially from people using other vision models, or with real screenshots instead of my synthetic test. Does tiling help Gemini/GPT vision too, or do they downscale differently?

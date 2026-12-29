@@ -28,8 +28,6 @@ under `minPixels` cost nothing.
 **Support**. For questions, ideas or anything else, email
 [cxdevstudio@gmail.com](mailto:cxdevstudio@gmail.com).
 
-![How it works: one resized image vs 4 native tiles](docs/how-it-works.png)
-
 ## Status
 
 - Verified end to end on `opencode-go/deepseek-v4.1-flash`: a 2000x1200 PNG
@@ -122,8 +120,6 @@ Results land in `bench/results/<timestamp>/` (`results.json`, `report.md`,
 per-call hook logs in `logs/`). Vary `--font`, `--width`, `--height` to map
 where baseline starts failing (the readable-resolution threshold) and how
 far tiling pushes it.
-
-![Benchmark accuracy and image token cost](docs/benchmark.png)
 
 Runs on `opencode-go/deepseek-v4.1-flash`:
 
