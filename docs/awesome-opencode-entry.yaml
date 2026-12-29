@@ -1,0 +1,9 @@
+name: opencode-image-tiles
+repo: https://github.com/Cxsty/opencode-image-tiles
+tagline: Splits large images into a 2x2 tile grid so DeepSeek vision reads the details
+description: >-
+  OpenCode V2 only. Hooks the session context event and replaces images over
+  1.5 MP with four overlapping tiles plus a position label, so DeepSeek V4.1
+  (which caps each image at 1024 tokens) sees ~1.6x to ~5.5x more pixels.
+  Includes a local benchmark harness and a 16-image run showing 18.8% -> 56.3%
+  accuracy on dense-text test images.
