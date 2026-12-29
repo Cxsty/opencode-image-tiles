@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "grid": 2,
+  "overlap": 0.05,
+  "minPixels": 1500000,
+  "maxSourceImages": 4,
+  "keepOriginal": false,
+  "label": true,
+  "format": "auto",
+  "quality": 92,
+  "models": ["deepseek"],
+  "debug": false
+}
