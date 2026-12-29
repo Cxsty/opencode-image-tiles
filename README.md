@@ -2,10 +2,26 @@
 
 OpenCode V2 plugin. Before each model request, any large raster image in the
 conversation is cut into a 2x2 grid of tiles (4 images) plus a short text note
-saying which tile is which corner. Vision models that downscale big images
-(DeepSeek caps image input at roughly 1300 px on the long edge) then see each
-quadrant at native size instead of one squashed whole, so up to ~4x more
-pixels reach the model.
+saying which tile is which corner. DeepSeek V4.1 fits every image into a 1024
+image-token budget (a 2000x1200 image is resized to 1680x1008), while each
+1050x630 tile fits the budget untouched, so the model sees 2.65 MP of a
+2000x1200 image instead of 1.69 MP. A 4K image gets up to ~5.5x more pixels.
+
+## Token cost
+
+DeepSeek V4.1 image tokens (official spec: 14 px patches, 3x downsample, 1024
+token cap, `rows * (cols + 1) + 2`):
+
+| source image | baseline image tokens | 4 tiles total | extra image tokens | pixels seen |
+|---|---|---|---|---|
+| 1920x1080 | 968 | 1408 | +440 (+45%) | 1.65 MP -> 2.29 MP |
+| 2000x1200 (bench) | 986 | 1568 | +582 (+59%) | 1.69 MP -> 2.65 MP |
+| 2560x1440 | 968 | 2384 | +1416 (+146%) | 1.63 MP -> 4.06 MP |
+| 3840x2160 | 968 | 3872 | +2904 (+300%) | 1.65 MP -> 9.14 MP |
+
+Plus the label text: about 70 tokens per tiled image. So a 2000x1200 image
+costs about 650 extra input tokens (~65% more for that image); small images
+under `minPixels` cost nothing.
 
 **Support this project:** if opencode-image-tiles helped you, please
 [support development at cxdevstudio.com](https://cxdevstudio.com) and press
